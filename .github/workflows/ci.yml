@@ -1,0 +1,32 @@
+name: portfolio-checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python sources
+        run: python -m compileall -q projects
+
+  computer-vision-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install computer-vision dependencies
+        run: pip install -r projects/computer_vision/requirements.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s projects/computer_vision/tests -v
+      - name: Generate demo image
+        run: python projects/computer_vision/cv_demo.py --output /tmp/vision-demo.png
+      - name: Confirm demo output
+        run: test -s /tmp/vision-demo.png

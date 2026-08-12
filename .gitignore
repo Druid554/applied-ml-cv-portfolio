@@ -1,0 +1,27 @@
+.DS_Store
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data, model artefacts, and experiment outputs
+data/
+datasets/
+models/
+checkpoints/
+*.keras
+*.h5
+*.joblib
+*.pkl
+history.json
+test_metrics.json
+
+# Keep the intentionally small synthetic sample and portfolio image
+!projects/resume_matching/data/
+!projects/resume_matching/data/sample_resumes.csv
+!assets/
+!assets/vision-demo.png

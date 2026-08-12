@@ -1,0 +1,5 @@
+Machine Learning Intern
+
+Support data preparation, exploratory analysis, model evaluation, and automation.
+The role uses Python, SQL, scikit-learn, dashboards, and clear technical documentation.
+Experience with natural language processing, computer vision, or production data pipelines is useful.
